@@ -1,0 +1,21 @@
+{
+  "brand": {
+    "label": "BENCH",
+    "subLabel": "HARDWARE HACKING WITH MUSE"
+  },
+  "watermarks": [
+    "HARDWARE",
+    "FIRMWARE",
+    "SKILLS",
+    "RESEARCH",
+    "DOCS",
+    "RELEASE"
+  ],
+  "mark": {
+    "path": "assets/mark-circuit-amber-256.png",
+    "width": 150,
+    "height": 150,
+    "x": 990,
+    "y": 50
+  }
+}

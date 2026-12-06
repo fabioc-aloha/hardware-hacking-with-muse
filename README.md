@@ -1,5 +1,7 @@
 # Hardware Hacking with Muse
 
+![Banner](assets/banner-hardware-hacking-with-muse.svg)
+
 A working set of hardware projects, firmware mods, and agent skills built
 with Muse, Meta's personal AI assistant. Everything here came out of real
 work on real devices on one bench: checking a build before flashing it,

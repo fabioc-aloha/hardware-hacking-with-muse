@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Hardware Hacking with Muse: Firmware mods, gadget skills, and device research from one real bench.">
+  <title>Hardware Hacking with Muse</title>
+  <desc>Firmware mods, gadget skills, and device research from one real bench.</desc>
+
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#b45309"/>
+    <stop offset="50%" stop-color="#f59e0b"/>
+    <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" fill="#111827"/>
+
+  <!-- Left accent ribbon -->
+  <rect x="0" y="0" width="6" height="320" fill="url(#accent)"/>
+
+  <!-- Ghost watermark -->
+  <text x="1180" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="100" font-weight="800" fill="#f1f5f9" opacity="0.10" text-anchor="end">HARDWARE</text>
+
+  <!-- Brand mark -->
+  <image x="990" y="50" width="150" height="150" href="data:image/png;base64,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" preserveAspectRatio="xMidYMid meet"/>
+
+  <!-- Brand label -->
+  <text x="40" y="72" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+      font-size="15" font-weight="700" fill="#f59e0b" letter-spacing="0">BENCH</text>
+  <text x="97" y="72" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+      font-size="13" font-weight="600" fill="#9ca3af" letter-spacing="0">HARDWARE HACKING WITH MUSE</text>
+  <rect x="40" y="88" width="239" height="3" rx="1.5" fill="url(#accent)"/>
+
+  <!-- Title -->
+  <text x="40" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+      font-size="56" font-weight="700" fill="#f1f5f9" letter-spacing="0">Hardware Hacking with Muse</text>
+
+  <!-- Subtitle -->
+  <text x="40" y="224" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+      font-size="18" font-weight="600" fill="#9ca3af" letter-spacing="0">Firmware mods, gadget skills, and device research from one real bench.</text>
+</svg>

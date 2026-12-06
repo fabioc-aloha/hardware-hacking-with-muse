@@ -1,0 +1,9 @@
+{
+  "brand": {
+    "primary": "#f59e0b",
+    "primaryDark": "#111827",
+    "primaryLight": "#f9fafb",
+    "muted": "#9ca3af"
+  },
+  "gradient": ["#b45309", "#f59e0b", "#fbbf24"]
+}
