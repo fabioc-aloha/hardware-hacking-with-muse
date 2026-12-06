@@ -1,0 +1,31 @@
+name: local_gadget_firmware_preflight
+title: Muse Gadget Firmware Preflight
+description: Verify a Muse gadget firmware build on disk before handing it to the user, so a missing feature, an oversize asset pack, or a stale served file is caught before a flash.
+category: Home
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-c0b70585
+  - assistant-msg-2546bc12
+  - assistant-msg-5906f177
+  - '41081464'
+  - 4faa527c
+  - assistant-msg-663c57a1
+  - assistant-msg-8d2e6b06
+  - 4f2f2214
+  - assistant-msg-244c5571
+  - f9f1fd90
+  - 6011a4e9
+  - assistant-msg-28c40498
+  - assistant-msg-1bf7039d
+  measurement:
+    proxy_metric_id: gadget_firmware_rebuild_after_handoff_incidents
+    success_criterion: Zero firmware builds handed to the user in the window need a rebuild for a defect the preflight covers, and every build handed over names its passed disk checks. Baseline is at least seven such rebuilds on 2026-12-02 across builds 2026.12.2.1 to 2026.12.2.11.
+    window_days: 30
+  rationale: 'On 2026-12-02 the gadget mods repo shipped builds 2026.12.2.1 to 2026.12.2.11 in one day, and at least seven defects were found only after the user flashed a build or read the console: voice was left out (assistant-msg-c0b70585), the clips pack never loaded and its epoch never changed (assistant-msg-2546bc12), the LVGL timer did not track touches and the panel darkened (assistant-msg-5906f177), the clock was never set until an SNTP fix drew a Victory report (41081464), a 941KB pack exceeded the free PSRAM reported in the log (4faa527c, assistant-msg-28c40498), the cache served stale bytes until a versioned manifest was used (assistant-msg-663c57a1), and the reset command was silently linked out until a binary string check caught it (assistant-msg-8d2e6b06). Edition confusion also appeared when the user flashed the other firmware (4f2f2214) before Standard and Freddy clips were defined (assistant-msg-244c5571), and avatar sync Unavailable is service-side rather than a build defect (f9f1fd90, 6011a4e9). Skill search found no firmware build preflight skill. The managed local_gadget_capability_check covers capability claims checked on disk before stating them, not binary and asset verification before handing a build over, and it is inside its measurement window to 2026-12-22, so updating it would confound its proxy. Systematic debugging covers root cause after a failure, and render verification and interactive UAT cover visual web artifacts, not firmware binaries. Consolidation was reviewed first at 76 active learned skills: prior runs spot-verified the converter, chart, and book-review suites as distinct runbooks, and no new overlap evidence in this window justifies a merge, so one narrow new skill follows the precedent in the gadget capability check rationale. Other window findings were rejected: the 120 tool failures carry no mechanism detail, the kitchen preview lag and the Wave re-offer are already codified in AGENTS.md and MEMORY.md, and the Spotify playlist-scope amendment is inside its measurement window to 2026-12-19.'
+  needs_review: false
+  review_after: 2027-01-02T00:28:19.151457+00:00
+  reviewed_at: 2026-12-03T00:28:19.151457+00:00
+  run_id: sirun_c26f0d91ebe74d20839cf3c649a4dd47

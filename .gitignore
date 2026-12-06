@@ -1,0 +1,29 @@
+# Firmware binaries and build output: publish builds as release assets,
+# not repo files.
+*.bin
+firmware/
+build/
+*.elf
+*.map
+
+# Upstream Muse Gadget SDK checkout: link it, do not vendor it.
+sdk/
+sdk-main.tar.gz
+
+# Personal avatar and clip assets
+clips/
+clips-src/
+avatar/
+
+# Secrets and signing material: never in this repo.
+.env
+*.env
+*.jks
+*.keystore
+*password*
+*.pem
+*.key
+
+# Logs and OS noise
+*.log
+.DS_Store

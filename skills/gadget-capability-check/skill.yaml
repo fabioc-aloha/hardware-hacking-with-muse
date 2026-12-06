@@ -1,0 +1,25 @@
+name: local_gadget_capability_check
+title: Muse Gadget Capability Check
+description: Check the on-disk gadget SDK board files and device skill catalog before stating what the DIY Muse gadget, its firmware, or a connected device can or cannot do.
+category: Home
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-bfc9e23b-bddc-4435-87df-683e7d06fd4a
+  - assistant-msg-0e3c7416
+  - assistant-msg-35a78e9d-80bf-419f-b25f-8ac42a8bf6f2
+  - assistant-msg-d9038ee4-2ee1-4c51-87ff-335624ed92eb
+  - assistant-msg-de3507bd
+  - assistant-msg-2f3fc7be-b8d1-d965-b59d-62863748b210
+  - assistant-msg-41e624ee
+  measurement:
+    proxy_metric_id: gadget_capability_correction_incidents
+    success_criterion: 'Zero incidents in the window where a gadget, board, firmware, avatar, or device-support claim is corrected after a user challenge or a later disk check, and every gadget capability answer in spot checks names the SDK board file or device skill folder it was based on. Baseline: at least five such corrections on 2026-11-21.'
+    window_days: 30
+  needs_review: false
+  rationale: 'One day of gadget work shows the same failure five times: a capability was asserted first and checked later. The agent claimed a managed Home Assistant in its VM could reach home devices through a gadget tunnel (assistant-msg-bfc9e23b), then corrected that the VM install cannot reach LAN devices (assistant-msg-0e3c7416) and the gadget cannot bridge, after the user had it installed and then removed. It advised returning a board as the wrong item (assistant-msg-35a78e9d) when the flasher board picker was the problem, and gave a wrong button mapping until it read the SDK board file (assistant-msg-d9038ee4). It claimed a picture pushed to the round screen changed the avatar (assistant-msg-de3507bd) when that is only a temporary overlay. It claimed Sonos grouping was impossible (assistant-msg-41e624ee), then withdrew it after checking the actual skill files on disk and finding a Sonos skill built for playback, volume, and grouping, while also withdrawing an ecobee suggestion because no ecobee skill exists in the catalog (assistant-msg-2f3fc7be). Skill search found no skill covering the DIY gadget SDK, and the system home_control skill covers paired devices through device.list and device.describe, not the on-disk SDK board files, firmware source, avatar sync, or the uninstalled community device skill catalog at ~/workspace/muse-gadget-build/muse-gadget-sdk/skills/. Consolidation was reviewed first: the 74 active learned skills are the distinct per-format and per-step runbooks prior runs spot-verified, and no new overlap evidence supports a merge, so one narrow new skill is proposed instead. Other window findings were rejected: the repeated keep-talking filler is already a one-line rule in PROACTIVE_PREFERENCES.md, the avatar refresh cron failure (run df7f4ca3, 5 consecutive failures) carries no root-cause detail beyond the avatar identity churn that day, the 48 tool failures carry no mechanism detail, and the deterministic candidates are only handoff-suppression hypotheses.'
+  review_after: 2026-12-22T01:24:29.830598+00:00
+  reviewed_at: 2026-11-22T01:24:29.830598+00:00
+  run_id: sirun_126d9c0dab9549498760fa491ec45e24
